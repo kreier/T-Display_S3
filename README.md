@@ -1,41 +1,82 @@
 # T-Display S3
 
-Support for CircuitPython, Applications and Sensors
-
-It's not yet supported by CircuitPython. A generic ESP32-S3 build works, but the display can't be used. And the parallelbus driver can't be used with a library and driver since it assumes consecutive pins, which is not the case for this board from Lilygo. But there is hope with CircuitPython 9.0.x since other parallel bus displays are supported! It might even work for the [T-HMI](https://github.com/Xinyuan-LilyGO/T-HMI/) and the unique [pin association](https://github.com/Xinyuan-LilyGO/T-HMI/blob/master/examples/lv_benchmark/pins.h).
-
-- Lilygo github page: https://github.com/Xinyuan-LilyGO/T-Display-S3
-- Another ESP32-S3 with parallel display bus: https://www.makerfabs.com/esp32-s3-parallel-tft-with-touch-7-inch.html
-- The respective page for CircuitPython https://circuitpython.org/board/makerfabs_tft7/
-- Board definitions: https://github.com/adafruit/circuitpython/tree/main/ports/espressif/boards/makerfabs_tft7
+Support, documentation, and student-friendly examples for running **CircuitPython** on the [LILYGO T-Display-S3](https://github.com/Xinyuan-LilyGO/T-Display-S3) (ESP32-S3 with a 1.9" 170×320 ST7789 parallel-bus LCD, Wi-Fi, BLE, and LiPo support).
 
 ![picture T-Display S3](docs/T-DISPLAY-S3.jpg)
 
-## Pin definitions
+## CircuitPython Status
 
-From Makerfabs with parallel TFT - mostly consecutive.
+**Official CircuitPython support is now available** for the LILYGO T-Display-S3 (added starting in CircuitPython 9.0.x alongside ESP32-S3 parallel display bus support).
 
-https://github.com/Makerfabs/Makerfabs-ESP32-S3-Parallel-TFT-with-Touch/blob/main/firmware/SD16_3.5/SD16_3.5.ino
+- **Firmware Download:** https://circuitpython.org/board/lilygo_tdisplay_s3/
+- **Board Definition Source:** https://github.com/adafruit/circuitpython/tree/main/ports/espressif/boards/lilygo_tdisplay_s3
+- **CircuitPython Library Bundle:** https://circuitpython.org/libraries
+- **LILYGO Hardware Repo:** https://github.com/Xinyuan-LilyGO/T-Display-S3
 
-The small has the pins consecutive: https://github.com/Makerfabs/ESP32-S3-Parallel-TFT-with-Touch-1.9inch/blob/main/example/LvglBenchmark/pin_config.h
+> Earlier notes from 2023–2024 on researching parallel-bus support and Makerfabs reference boards are preserved in [history/README.md](history/README.md).
 
-## Possible parallel bus definition
+## Key Specifications
 
-Be careful before dreaming big! You might have to write the driver yourself ... I was expected a proper init sequence for the display and the parallel bus. Well ...
+- **MCU:** ESP32-S3 dual-core Xtensa LX7 @ 240 MHz
+- **Memory:** 8 MB PSRAM, 16 MB Flash
+- **Display:** 1.9" IPS ST7789 TFT LCD (170×320, 8-bit Intel 8080 parallel bus)
+- **Wireless:** Wi-Fi 802.11 b/g/n, Bluetooth LE 5.0
+- **Controls:** 2 onboard buttons (`BOOT`/GPIO0 and `USER`/GPIO14) + `RESET`
+- **Power:** USB-C, LiPo JST connector with charging circuit, battery voltage ADC (`GPIO4`)
+- **Expansion:** Qwiic / STEMMA QT I2C connector (`SDA` GPIO18, `SCL` GPIO17)
 
-From https://github.com/adafruit/circuitpython/blob/main/ports/espressif/boards/makerfabs_tft7/board.c
+## Quick Start
 
-``` C
-#include "supervisor/board.h"
-#include "mpconfigboard.h"
-#include "shared-bindings/microcontroller/Pin.h"
+1. **Enter download mode** (first-time flash):
+   - Hold the **BOOT** button (`GPIO0`).
+   - Press and release **RESET**.
+   - Release **BOOT**.
+2. **Flash CircuitPython:**
+   - Download the latest `.bin` (for `esptool` / web installer) or `.uf2` (if TinyUF2 is installed) from the [CircuitPython board page](https://circuitpython.org/board/lilygo_tdisplay_s3/).
+   - Follow the flashing instructions on that page.
+3. **Verify `CIRCUITPY`:**
+   - Reset the board; a `CIRCUITPY` USB drive should appear on your computer.
+4. **Install libraries** (for examples using `adafruit_st7789` or `adafruit_display_text`):
+   - Download the matching version of the [Adafruit CircuitPython Bundle](https://circuitpython.org/libraries) and copy needed modules into `CIRCUITPY/lib/`.
 
-void board_init(void) {
-}
+## Hardware Pinout Reference
 
-// Use the MP_WEAK supervisor/shared/board.c versions of routines not defined here.
+Based on the official [Xinyuan-LilyGO/T-Display-S3](https://github.com/Xinyuan-LilyGO/T-Display-S3) hardware configuration:
+
+| Function | ESP32-S3 GPIO | Notes |
+|----------|---------------|-------|
+| `LCD_POWER_ON` | `GPIO15` | **Must be set HIGH** to power the display & backlight |
+| `LCD_BL` | `GPIO38` | Backlight control |
+| `LCD_D0` – `LCD_D3` | `GPIO39`, `40`, `41`, `42` | Parallel data bus (low nibble) |
+| `LCD_D4` – `LCD_D7` | `GPIO45`, `46`, `47`, `48` | Parallel data bus (high nibble; skips UART0 `43`/`44`) |
+| `LCD_RST` | `GPIO5` | Display reset |
+| `LCD_CS` | `GPIO6` | Chip select |
+| `LCD_DC` | `GPIO7` | Data / Command |
+| `LCD_WR` | `GPIO8` | Write strobe |
+| `LCD_RD` | `GPIO9` | Read strobe |
+| `BOOT` Button | `GPIO0` | Active LOW (used for download mode) |
+| `USER` Button | `GPIO14` | Active LOW |
+| `BAT_VOLT` | `GPIO4` | Battery voltage divider ADC |
+| `I2C SDA` | `GPIO18` | Qwiic / STEMMA QT |
+| `I2C SCL` | `GPIO17` | Qwiic / STEMMA QT |
+
+## Starter Examples
+
+See [examples/](examples/) for ready-to-use CircuitPython scripts:
+
+- [`01_hello_display.py`](examples/01_hello_display.py) — Initialize the 320×170 ST7789 display and draw a colored background with text.
+- [`02_buttons_and_battery.py`](examples/02_buttons_and_battery.py) — Monitor both onboard buttons and the LiPo battery voltage on screen.
+- [`03_i2c_scanner.py`](examples/03_i2c_scanner.py) — Scan the STEMMA QT / Qwiic I2C bus and display connected sensor addresses.
+
+## Repository Structure
+
+```text
+.
+├── docs/        # GitHub Pages documentation and board photo
+├── examples/    # CircuitPython starter scripts for students
+└── history/     # Project background and MCU comparison table
 ```
 
-Yes, it is empty!
+## License
 
-And only 7 pins in total are defined in https://github.com/adafruit/circuitpython/blob/main/ports/espressif/boards/makerfabs_tft7/mpconfigboard.h
+This repository is licensed under the [MIT License](LICENSE).
