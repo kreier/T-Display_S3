@@ -9,6 +9,9 @@ Copy these from the matching [Adafruit CircuitPython Library Bundle](https://cir
 - `adafruit_st7789.mpy` (only needed when initializing the display manually via `paralleldisplaybus`)
 - `adafruit_display_text` (folder — used for text labels)
 - `terminalio` (built into CircuitPython)
+- For Wi-Fi HTTP (`04_wifi_http_json.py`): `adafruit_connection_manager.mpy`, `adafruit_requests.mpy`
+- For BME280 (`05_bme280_sensor.py`): `adafruit_bme280/`, `adafruit_bus_device/`, `adafruit_register/`
+- For BH1750 (`06_bh1750_light_sensor.py`): `adafruit_bh1750.mpy`, `adafruit_bus_device/`, `adafruit_register/`
 
 ## How to Run an Example
 
@@ -23,6 +26,9 @@ Copy these from the matching [Adafruit CircuitPython Library Bundle](https://cir
 | [`01_hello_display.py`](01_hello_display.py) | Enables `LCD_POWER_ON`, initializes the 320×170 ST7789 display, and draws a colored banner with text. |
 | [`02_buttons_and_battery.py`](02_buttons_and_battery.py) | Shows live state of both onboard buttons (`GPIO0` / `GPIO14`) and estimates LiPo battery voltage from `GPIO4`. |
 | [`03_i2c_scanner.py`](03_i2c_scanner.py) | Scans the STEMMA QT / Qwiic I2C bus (`SDA` `GPIO18`, `SCL` `GPIO17`) and displays detected device addresses. |
+| [`04_wifi_http_json.py`](04_wifi_http_json.py) | Connects to Wi-Fi using `settings.toml` (see [`settings.toml.example`](settings.toml.example)), fetches JSON over HTTPS, and displays status and IP. |
+| [`05_bme280_sensor.py`](05_bme280_sensor.py) | Reads temperature, humidity, pressure, and altitude from a BME280 sensor over STEMMA QT / Qwiic I2C. |
+| [`06_bh1750_light_sensor.py`](06_bh1750_light_sensor.py) | Reads ambient light (lux) from an Adafruit BH1750 STEMMA QT module and renders a live brightness bar and condition label. |
 
 ## Note on Display Power & Pin Aliases
 

@@ -1,0 +1,3 @@
+# Copy this file to CIRCUITPY/settings.toml and fill in your Wi-Fi credentials.
+CIRCUITPY_WIFI_SSID="your_wifi_ssid"
+CIRCUITPY_WIFI_PASSWORD="your_wifi_password"

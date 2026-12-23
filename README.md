@@ -67,6 +67,9 @@ See [examples/](examples/) for ready-to-use CircuitPython scripts:
 - [`01_hello_display.py`](examples/01_hello_display.py) — Initialize the 320×170 ST7789 display and draw a colored background with text.
 - [`02_buttons_and_battery.py`](examples/02_buttons_and_battery.py) — Monitor both onboard buttons and the LiPo battery voltage on screen.
 - [`03_i2c_scanner.py`](examples/03_i2c_scanner.py) — Scan the STEMMA QT / Qwiic I2C bus and display connected sensor addresses.
+- [`04_wifi_http_json.py`](examples/04_wifi_http_json.py) — Connect to Wi-Fi (via `settings.toml`, see [`settings.toml.example`](examples/settings.toml.example)) and display JSON fetched over HTTPS.
+- [`05_bme280_sensor.py`](examples/05_bme280_sensor.py) — Read temperature, humidity, pressure, and altitude from a BME280 over STEMMA QT / Qwiic.
+- [`06_bh1750_light_sensor.py`](examples/06_bh1750_light_sensor.py) — Read ambient light (lux) from an Adafruit BH1750 STEMMA QT module with a live brightness bar.
 
 ## Repository Structure
 
