@@ -1,5 +1,8 @@
 # T-Display S3
 
+![GitHub License](https://img.shields.io/github/license/kreier/T-Display_S3)
+![GitHub Release](https://img.shields.io/github/v/release/kreier/T-Display_S3)
+
 Support, documentation, and student-friendly examples for running **CircuitPython** on the [LILYGO T-Display-S3](https://github.com/Xinyuan-LilyGO/T-Display-S3) (ESP32-S3 with a 1.9" 170×320 ST7789 parallel-bus LCD, Wi-Fi, BLE, and LiPo support).
 
 ![picture T-Display S3](docs/T-DISPLAY-S3.jpg)
